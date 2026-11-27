@@ -1,0 +1,39 @@
+[package]
+name = "cratesound"
+version = "0.6.0"
+edition = "2021"
+description = "A native Linux music player where the filesystem is the library"
+license = "MIT"
+
+[[bin]]
+name = "cratesound"
+path = "src/main.rs"
+
+# The project's own commands, `cargo xtask <command>` (xtask/src/main.rs).
+[workspace]
+members = ["xtask"]
+
+[dependencies]
+gtk4 = { version = "0.7", features = ["v4_10"] }
+glib = "0.18"
+gio = "0.18"
+gstreamer = "0.21"
+gstreamer-pbutils = "0.21"
+notify = "6"
+anyhow = "1"
+dirs = "5"
+rand = "0.8"
+async-channel = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls", "native-certs", "json"] }
+lofty = "0.21"
+
+# Test-only. Never linked into the shipped binary — `dev-dependencies`
+# are compiled for `cargo test` and nothing else.
+[dev-dependencies]
+proptest = { version = "1.4", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

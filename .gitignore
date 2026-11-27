@@ -1,0 +1,5 @@
+/target
+# Instructions kept beside the code for the tools that work on it, never published
+CLAUDE.md
+AGENTS.md
+.claude/

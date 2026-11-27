@@ -1,0 +1,4 @@
+# `cargo xtask <command>`: the project's own commands, written in Rust like
+# the player (`xtask/src/main.rs` lists them).
+[alias]
+xtask = "run --quiet --package xtask --"

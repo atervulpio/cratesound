@@ -1,0 +1,11 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+edition = "2021"
+description = "CrateSound's own commands: verify, the AppImage, its check, the menu entry"
+license = "MIT"
+publish = false
+
+# Nothing but the standard library: these commands run where the player is
+# built, offline, and must not wait on a download of their own.
+[dependencies]

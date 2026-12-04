@@ -92,7 +92,7 @@ it.
     cargo xtask verify                          # build, tests and lints
     cargo xtask appimage <folder>               # the one-file AppImage
     cargo xtask check-appimage [<file>]         # the suite for the AppImage and the menu entry
-    cargo xtask menu [--take-it-out]            # the installed AppImage in the desktop's menu
+    cargo xtask menu [--uninstall]              # the installed AppImage in the desktop's menu
 
 See `docs/BUILDING.md` for the full dependency list.
 

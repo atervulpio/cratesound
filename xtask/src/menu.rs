@@ -1,5 +1,5 @@
 //! **`cargo xtask menu`: the finished player in the desktop's menu, and
-//! `--take-it-out` to take it out again.**
+//! `--uninstall` to take it out again.**
 //!
 //! It is a command and not part of the build because an AppImage's whole
 //! promise is that nothing installs into the system: one file, made runnable,
@@ -51,7 +51,7 @@ pub fn run(args: &[String]) -> ExitCode {
     let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".local/share"));
     let places = Places::under(&data);
 
-    if args.first().map(String::as_str) == Some("--take-it-out") {
+    if args.first().map(String::as_str) == Some("--uninstall") {
         println!("  taking it out of the menu:");
         take_out(&places);
         println!();
@@ -71,7 +71,7 @@ pub fn run(args: &[String]) -> ExitCode {
     if let Err(e) = put_in(&file, &places) {
         println!();
         println!("  It failed: {e}. The menu may be half made.");
-        println!("  To take out what was already put:  cargo xtask menu --take-it-out");
+        println!("  To take out what was already put:  cargo xtask menu --uninstall");
         return ExitCode::FAILURE;
     }
     println!();
@@ -85,7 +85,7 @@ pub fn run(args: &[String]) -> ExitCode {
     println!("  Outside the project there are exactly two files, and one command takes both out:");
     println!("      {}", places.entry.display());
     println!("      {}", places.icon.display());
-    println!("      cargo xtask menu --take-it-out");
+    println!("      cargo xtask menu --uninstall");
     ExitCode::SUCCESS
 }
 

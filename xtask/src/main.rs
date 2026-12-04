@@ -3,7 +3,7 @@
 //!     cargo xtask verify                  build, tests (debug and release), lints
 //!     cargo xtask appimage <folder>       the one-file AppImage, into the folder named
 //!     cargo xtask check-appimage [<file>] the suite for the bundle and the menu entry
-//!     cargo xtask menu [--take-it-out]    the installed AppImage in the desktop's menu
+//!     cargo xtask menu [--uninstall]      the installed AppImage in the desktop's menu
 //!
 //! They are Rust so that the project is one language. What they run is named programs (`cargo`, `ldd`, `mksquashfs`,
 //! `gst-launch-1.0` and the like), never a shell. The one piece of shell left
@@ -39,7 +39,7 @@ fn main() -> ExitCode {
             eprintln!("  cargo xtask verify                  build, tests (debug and release), lints");
             eprintln!("  cargo xtask appimage <folder>       the one-file AppImage, into the folder named");
             eprintln!("  cargo xtask check-appimage [<file>] the suite for the bundle and the menu entry");
-            eprintln!("  cargo xtask menu [--take-it-out]    the installed AppImage in the desktop's menu");
+            eprintln!("  cargo xtask menu [--uninstall]      the installed AppImage in the desktop's menu");
             ExitCode::FAILURE
         }
     }

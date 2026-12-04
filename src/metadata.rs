@@ -312,6 +312,8 @@ fn full_size_cover_url(artwork_url: &str) -> Option<String> {
 /// half-read: a truncated picture written into somebody's music file
 /// would be worse than none.
 fn read_cover_body(response: ureq::Response) -> Option<Vec<u8>> {
+    // The ceiling on a downloaded cover, 20 MiB: a guard against a runaway
+    // response, not a measured figure.
     const MAX_COVER_BYTES: u64 = 20 * 1024 * 1024;
     let mut bytes = Vec::new();
     let mut reader = response.into_reader().take(MAX_COVER_BYTES + 1);

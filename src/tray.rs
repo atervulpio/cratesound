@@ -188,6 +188,8 @@ fn its_properties(
 /// `(u(ia{sv}av))` — and gio then refuses to answer at all rather than send the
 /// wrong shape, so the panel simply waits, with a warning in the log.
 fn the_layout(parent: i32, lang: crate::i18n::Language) -> Option<Variant> {
+    // The layout's revision. The menu never announces a new layout (no
+    // `LayoutUpdated` is sent), so it stays the first.
     const REVISION: u32 = 1;
     if parent == 0 {
         let children: Vec<Variant> = LINES

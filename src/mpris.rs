@@ -470,6 +470,9 @@ type Look = (Option<String>, i64, bool);
 /// all or none, every pause and every resume would be announced as a
 /// seek.
 fn seeked(last: Option<&Look>, track: &Option<String>, position_us: i64, playing: bool, elapsed_us: i64) -> bool {
+    // How far, in µs, the position may stray from where playing would put
+    // it before it is taken for a seek, the looks never being exactly on
+    // time. 300 ms is tuned by hand, not measured.
     const SLACK_US: i64 = 300_000;
     match last {
         Some((last_track, last_position, was_playing)) if last_track == track => {

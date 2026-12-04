@@ -43,6 +43,8 @@ struct Inner {
     finished: u64,
 }
 
+// Durations read at once, by the bounded pool started below. Four is not
+// a measured figure.
 const WORKER_COUNT: usize = 4;
 
 impl DurationCache {

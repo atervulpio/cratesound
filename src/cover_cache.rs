@@ -33,6 +33,9 @@ struct Inner {
     finished: u64,
 }
 
+// Covers read at once: a small fixed pool, so that opening a large
+// library starts no thread per album (as in `duration_cache`). Two is
+// not a measured figure.
 const WORKER_COUNT: usize = 2;
 
 impl CoverCache {

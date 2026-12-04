@@ -1,4 +1,4 @@
-//! Reads and writes audio file tags for the opt-in "fill in missing
+//! Reads and writes audio file tags for the opt-in "complete missing
 //! tags/covers" feature — the only part of the application that writes
 //! to music files at all. Everything else touching a file's tags is
 //! read-only (see `metadata.rs`, which only ever displays what it

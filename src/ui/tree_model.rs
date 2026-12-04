@@ -318,7 +318,7 @@ fn child_nodes(library: &Library, tidy_display_names: bool, lang: crate::i18n::L
             let artist = library.artist_at(artist_path)?;
             if artist.albums.len() == 1 && artist.albums[0].name.is_none() {
                 // The only group this artist has is the loose tracks, which have no album: they are
-                // listed straight under the artist, a lone "no album" row next to real albums elsewhere
+                // listed straight under the artist, a lone "Unknown Album" row next to real albums elsewhere
                 // reading as a mistake. The track rows carry their own keys, so nothing is lost.
                 Some(track_nodes(&artist.albums[0]))
             } else {

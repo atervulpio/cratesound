@@ -220,7 +220,7 @@ pub fn tag_scan_found_message(lang: Language, n: usize) -> String {
     tr(lang, "tagscan.found_many").replace("{n}", &n.to_string()).replace("{track_word}", &track_word)
 }
 
-/// "Fill in tags/cover for N tracks from MusicBrainz?" for the explicit
+/// "Complete tags/cover for N tracks from MusicBrainz?" for the explicit
 /// write-confirmation dialog (separate from `tag_scan_found_message`,
 /// which is the banner's own initial question — this is the *second*,
 /// dedicated confirmation gate right before anything is actually
@@ -233,12 +233,12 @@ pub fn write_confirm_question(lang: Language, n: usize) -> String {
     tr(lang, "writeconfirm.question_many").replace("{n}", &n.to_string()).replace("{track_word}", &track_word)
 }
 
-/// "Filling in tags… (X/Y)" progress text for the tag-fill banner.
+/// "Completing tags… (X/Y)" progress text for the tag-fill banner.
 pub fn tag_fill_progress(lang: Language, done: usize, total: usize) -> String {
     tr(lang, "tagscan.progress").replace("{done}", &done.to_string()).replace("{total}", &total.to_string())
 }
 
-/// "Filled in tags for N of M tracks." completion text.
+/// "Tags completed for N of M tracks." completion text.
 pub fn tag_fill_done(lang: Language, done: usize, total: usize) -> String {
     let track_word = count_noun_after_preposition(lang, total, "noun.track");
     tr(lang, "tagscan.done").replace("{done}", &done.to_string()).replace("{total}", &total.to_string()).replace("{track_word}", &track_word)
@@ -263,8 +263,8 @@ static TABLE: &[Entry] = &[
     Entry { key: "noun.track.few", en: "tracks", es: "pistas" },
     Entry { key: "noun.track.many", en: "tracks", es: "pistas" },
     Entry { key: "noun.track.other", en: "tracks", es: "pistas" },
-    Entry { key: "library.no_artist", en: "Loose files", es: "Archivos sueltos" },
-    Entry { key: "library.no_album", en: "No album", es: "Sin álbum" },
+    Entry { key: "library.no_artist", en: "Unknown Artist", es: "Artista desconocido" },
+    Entry { key: "library.no_album", en: "Unknown Album", es: "Álbum desconocido" },
     Entry { key: "noun.album.one", en: "album", es: "álbum" },
     Entry { key: "noun.album.few", en: "albums", es: "álbumes" },
     Entry { key: "noun.album.many", en: "albums", es: "álbumes" },
@@ -278,14 +278,14 @@ static TABLE: &[Entry] = &[
     Entry { key: "search.placeholder", en: "Search artists, albums, tracks…", es: "Buscar artistas, álbumes, pistas…" },
     Entry { key: "tooltip.queue_toggle", en: "Show/hide queue panel", es: "Mostrar/ocultar la cola" },
     Entry { key: "menu.save_queue", en: "Save queue as playlist…", es: "Guardar la cola como lista de reproducción…" },
-    Entry { key: "tooltip.settings", en: "Settings", es: "Configuración" },
+    Entry { key: "tooltip.settings", en: "Main Menu", es: "Menú principal" },
 
     // --- File dialogs ---
     Entry { key: "dialog.choose_folder", en: "Choose a music folder", es: "Elegir una carpeta de música" },
     Entry { key: "dialog.open_playlist", en: "Open playlist", es: "Abrir lista de reproducción" },
     Entry { key: "dialog.save_queue", en: "Save queue", es: "Guardar la cola" },
 
-    // --- Settings menu ---
+    // --- Main menu ---
     Entry { key: "menu.folders", en: "Library Folders…", es: "Carpetas de la biblioteca…" },
     Entry { key: "folders.title", en: "Library Folders", es: "Carpetas de la biblioteca" },
     Entry { key: "folders.empty", en: "No folders in the library yet.", es: "Aún no hay carpetas en la biblioteca." },
@@ -358,19 +358,19 @@ static TABLE: &[Entry] = &[
     Entry { key: "queue.remove_tooltip", en: "Remove from queue", es: "Quitar de la cola" },
 
     // --- Tag fill-in banner ---
-    Entry { key: "tagscan.found_one", en: "Found 1 track with incomplete metadata (missing title/artist/album/cover). Fill in from MusicBrainz, Cover Art Archive, iTunes?", es: "Se encontró 1 pista con metadatos incompletos (falta título/artista/álbum/carátula). ¿Completar desde MusicBrainz, Cover Art Archive, iTunes?" },
-    Entry { key: "tagscan.found_many", en: "Found {n} {track_word} with incomplete metadata (missing title/artist/album/cover). Fill in from MusicBrainz, Cover Art Archive, iTunes?", es: "Se encontraron {n} {track_word} con metadatos incompletos (falta título/artista/álbum/carátula). ¿Completar desde MusicBrainz, Cover Art Archive, iTunes?" },
+    Entry { key: "tagscan.found_one", en: "Found 1 track with incomplete metadata (missing title/artist/album/cover). Complete it from MusicBrainz, Cover Art Archive, iTunes?", es: "Se encontró 1 pista con metadatos incompletos (falta título/artista/álbum/carátula). ¿Completar desde MusicBrainz, Cover Art Archive, iTunes?" },
+    Entry { key: "tagscan.found_many", en: "Found {n} {track_word} with incomplete metadata (missing title/artist/album/cover). Complete them from MusicBrainz, Cover Art Archive, iTunes?", es: "Se encontraron {n} {track_word} con metadatos incompletos (falta título/artista/álbum/carátula). ¿Completar desde MusicBrainz, Cover Art Archive, iTunes?" },
     Entry { key: "tagscan.checking", en: "Checking your files for missing tags and covers…", es: "Comprobando tus archivos en busca de etiquetas y carátulas faltantes…" },
     Entry { key: "tagscan.none_found", en: "No missing title/artist/album tags found.", es: "No se encontraron etiquetas de título/artista/álbum faltantes." },
-    Entry { key: "tagscan.fill_button", en: "Fill in tags", es: "Completar etiquetas" },
+    Entry { key: "tagscan.fill_button", en: "Complete Tags Automatically", es: "Completar etiquetas automáticamente" },
     Entry { key: "tagscan.write_warning", en: "This writes directly into your audio files — the tags/cover become part of the file itself, not a separate record.", es: "Esto se escribe directamente en tus archivos de audio: las etiquetas/carátula pasan a formar parte del propio archivo, no un registro aparte." },
     Entry { key: "writeconfirm.title", en: "Confirm Writing to Files", es: "Confirmar escritura en archivos" },
     Entry { key: "writeconfirm.confirm", en: "Write to Files", es: "Escribir en archivos" },
-    Entry { key: "writeconfirm.question_one", en: "Fill in tags/cover for 1 track from MusicBrainz, Cover Art Archive, iTunes?", es: "¿Completar etiquetas/carátula de 1 pista desde MusicBrainz, Cover Art Archive, iTunes?" },
-    Entry { key: "writeconfirm.question_many", en: "Fill in tags/cover for {n} {track_word} from MusicBrainz, Cover Art Archive, iTunes?", es: "¿Completar etiquetas/carátula de {n} {track_word} desde MusicBrainz, Cover Art Archive, iTunes?" },
+    Entry { key: "writeconfirm.question_one", en: "Complete tags/cover for 1 track from MusicBrainz, Cover Art Archive, iTunes?", es: "¿Completar etiquetas/carátula de 1 pista desde MusicBrainz, Cover Art Archive, iTunes?" },
+    Entry { key: "writeconfirm.question_many", en: "Complete tags/cover for {n} {track_word} from MusicBrainz, Cover Art Archive, iTunes?", es: "¿Completar etiquetas/carátula de {n} {track_word} desde MusicBrainz, Cover Art Archive, iTunes?" },
     Entry { key: "tagscan.dismiss_tooltip", en: "Dismiss", es: "Descartar" },
-    Entry { key: "tagscan.progress", en: "Filling in tags… ({done}/{total})", es: "Completando etiquetas… ({done}/{total})" },
-    Entry { key: "tagscan.done", en: "Filled in tags for {done} of {total} {track_word}.", es: "Etiquetas completadas para {done} de {total} {track_word}." },
+    Entry { key: "tagscan.progress", en: "Completing tags… ({done}/{total})", es: "Completando etiquetas… ({done}/{total})" },
+    Entry { key: "tagscan.done", en: "Tags completed for {done} of {total} {track_word}.", es: "Etiquetas completadas para {done} de {total} {track_word}." },
 
     // --- Info dialog ---
     Entry { key: "info.title", en: "File Info", es: "Información del archivo" },
@@ -386,7 +386,7 @@ static TABLE: &[Entry] = &[
     Entry { key: "info.field_bit_depth", en: "Bit depth", es: "Profundidad de bits" },
     Entry { key: "info.other_metadata", en: "Other metadata", es: "Otros metadatos" },
     Entry { key: "info.missing_tags_note", en: "This file is missing some tags or a cover (title/artist/album/cover).", es: "A este archivo le faltan algunas etiquetas o una carátula (título/artista/álbum/carátula)." },
-    Entry { key: "info.fill_tags_button", en: "Fill in missing tags/cover", es: "Completar etiquetas/carátula faltantes" },
+    Entry { key: "info.fill_tags_button", en: "Complete Tags and Fetch Missing Cover", es: "Completar etiquetas y obtener la carátula faltante" },
     Entry { key: "info.no_cover_embedded", en: "This file has no embedded cover.", es: "Este archivo no tiene una carátula incrustada." },
     Entry { key: "info.search_online_button", en: "Search online for cover/info (MusicBrainz, iTunes)", es: "Buscar carátula/info en línea (MusicBrainz, iTunes)" },
     Entry { key: "info.search_again_button", en: "Search again", es: "Buscar de nuevo" },
@@ -399,9 +399,9 @@ static TABLE: &[Entry] = &[
     Entry { key: "info.matched_no_details", en: "Matched a release, but it has no further details.", es: "Se encontró un lanzamiento, pero sin más detalles." },
     Entry { key: "info.no_match", en: "No match found: {error}", es: "No se encontraron coincidencias: {error}" },
     Entry { key: "info.internal_error_lookup", en: "Internal error while looking up the release.", es: "Error interno al buscar el lanzamiento." },
-    Entry { key: "info.fill_busy", en: "Tags are being filled in across the library; try again when that is done.", es: "Se están completando las etiquetas de la biblioteca; inténtelo cuando termine." },
+    Entry { key: "info.fill_busy", en: "Tags are being completed across the library; try again when that is done.", es: "Se están completando las etiquetas de la biblioteca; inténtelo cuando termine." },
     Entry { key: "info.looking_up", en: "Looking up release info…", es: "Buscando información del lanzamiento…" },
-    Entry { key: "info.tags_filled_in", en: "Tags filled in.", es: "Etiquetas completadas." },
+    Entry { key: "info.tags_filled_in", en: "Tags completed.", es: "Etiquetas completadas." },
     Entry { key: "info.write_error", en: "Couldn't write tags: {error}", es: "No se pudieron escribir las etiquetas: {error}" },
     Entry { key: "info.internal_error", en: "Internal error while writing tags.", es: "Error interno al escribir las etiquetas." },
 ];
@@ -412,8 +412,8 @@ mod tests {
 
     /// After "dlya" and "iz" ("for", "of") Russian counts in the genitive.
     /// The Russian is written as its code points; in English, the five say
-    /// "Tags filled in for 1 of 1 track.", "… for 3 of 5 tracks.", and "Fill in
-    /// tags/cover for 2 / 21 / 11 tracks from …".
+    /// "Tags completed for 1 of 1 track.", "… for 3 of 5 tracks.", and
+    /// "Complete tags/cover for 2 / 21 / 11 tracks from …".
     #[test]
     fn russian_counts_after_a_preposition_are_genitive() {
         let ru = Language::Russian;
@@ -422,7 +422,7 @@ mod tests {
         assert_eq!(write_confirm_question(ru, 2), "\u{417}\u{430}\u{43f}\u{43e}\u{43b}\u{43d}\u{438}\u{442}\u{44c} \u{442}\u{435}\u{433}\u{438}/\u{43e}\u{431}\u{43b}\u{43e}\u{436}\u{43a}\u{443} \u{434}\u{43b}\u{44f} 2 \u{442}\u{440}\u{435}\u{43a}\u{43e}\u{432} \u{438}\u{437} MusicBrainz, Cover Art Archive, iTunes?");
         assert_eq!(write_confirm_question(ru, 21), "\u{417}\u{430}\u{43f}\u{43e}\u{43b}\u{43d}\u{438}\u{442}\u{44c} \u{442}\u{435}\u{433}\u{438}/\u{43e}\u{431}\u{43b}\u{43e}\u{436}\u{43a}\u{443} \u{434}\u{43b}\u{44f} 21 \u{442}\u{440}\u{435}\u{43a}\u{430} \u{438}\u{437} MusicBrainz, Cover Art Archive, iTunes?");
         assert_eq!(write_confirm_question(ru, 11), "\u{417}\u{430}\u{43f}\u{43e}\u{43b}\u{43d}\u{438}\u{442}\u{44c} \u{442}\u{435}\u{433}\u{438}/\u{43e}\u{431}\u{43b}\u{43e}\u{436}\u{43a}\u{443} \u{434}\u{43b}\u{44f} 11 \u{442}\u{440}\u{435}\u{43a}\u{43e}\u{432} \u{438}\u{437} MusicBrainz, Cover Art Archive, iTunes?");
-        assert_eq!(write_confirm_question(Language::English, 2), "Fill in tags/cover for 2 tracks from MusicBrainz, Cover Art Archive, iTunes?");
+        assert_eq!(write_confirm_question(Language::English, 2), "Complete tags/cover for 2 tracks from MusicBrainz, Cover Art Archive, iTunes?");
     }
 
     #[test]

@@ -390,7 +390,7 @@ pub fn build_ui(app: &gtk::Application) {
             }
         })
     };
-    // A dismissible banner offering to fill in missing tags/covers after
+    // A dismissible banner offering to complete missing tags/covers after
     // a scan finds any — hidden until `offer_tag_fill_scan` shows it.
     let tag_banner = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     tag_banner.add_css_class("tag-banner");
@@ -413,7 +413,7 @@ pub fn build_ui(app: &gtk::Application) {
     tag_banner_label.set_ellipsize(gtk4::pango::EllipsizeMode::End);
     // Always visible alongside the question itself, not tucked behind an
     // extra click — writing into the user's actual audio files should
-    // never be a surprise, even though clicking "Fill in tags" is
+    // never be a surprise, even though clicking "Complete Tags Automatically" is
     // already an explicit action, and the confirmation dialog below is
     // a second, dedicated gate before anything is actually written.
     let tag_banner_warning = gtk::Label::new(Some(i18n::tr(lang, "tagscan.write_warning")));
@@ -1900,8 +1900,8 @@ fn apply_tag_fill(lang: i18n::Language, candidates: Vec<TagFillCandidate>, tag_b
             // network can contribute nothing but a release date, which
             // is not worth stalling every single track for.
             let gaps = crate::panic_guard::guard(c.path.display(), || crate::tag_fill::read_tag_gaps(&c.path, &c.album_path)).and_then(|r| r.ok());
-            // The services are asked only of a track with an artist and an album of its own: nobody's release is
-            // called "no album".
+            // The services are asked only of a track with an artist and an album of its own: the library's
+            // placeholder for a missing album names no release.
             let release = c.artist.clone().zip(c.album.clone());
             let needs_cover_from_online = gaps.map(|g| g.missing_cover).unwrap_or(true) && folder_cover.is_none() && release.is_some();
             let release = release.unwrap_or_default();

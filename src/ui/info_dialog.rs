@@ -246,7 +246,7 @@ fn populate(lang: crate::i18n::Language, window: &gtk::Window, content: &gtk::Bo
 /// Shown only when this file's own tags or cover are missing something
 /// — offers to write it in directly, from the folder-derived names plus
 /// a release date/cover from the same lookup used for the cover art
-/// above. The per-track counterpart to the "Fill in tags" banner shown
+/// above. The per-track counterpart to the "Complete Tags Automatically" banner shown
 /// after scanning a whole folder; both go through
 /// `tag_fill::fill_missing_tags`, which never overwrites a tag or
 /// embedded picture the file already has.

@@ -1,6 +1,6 @@
 [package]
 name = "cratesound"
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 description = "A native Linux music player where the filesystem is the library"
 license = "MIT"
